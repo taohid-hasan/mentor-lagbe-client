@@ -1,0 +1,162 @@
+/**
+ * Domain types mirroring the Express/MongoDB API contract.
+ * Only four collections exist: users, tuitions, applications, payments.
+ */
+
+/* -------------------------------------------------------------------------- */
+/*                                   Shared                                   */
+/* -------------------------------------------------------------------------- */
+
+export type Role = "student" | "tutor" | "admin";
+
+export type Plan = "free" | "pro";
+
+/** Shape of the API error body: `{ message: string }`. */
+export type ApiErrorBody = {
+  message?: string;
+  error?: string;
+};
+
+/** Paginated list response used by `/tuitions`. */
+export type Paginated<T> = {
+  items: T[];
+  total: number;
+  page: number;
+  pages: number;
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                    User                                    */
+/* -------------------------------------------------------------------------- */
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  emailVerified?: boolean;
+  image?: string | null;
+  role: Role;
+  phone?: string;
+  bio?: string;
+  plan: Plan;
+  /** Tuition ids saved by a student. */
+  bookmarks?: string[];
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+/** Payload accepted by `PATCH /users/me`. */
+export type UpdateProfileInput = {
+  name?: string;
+  phone?: string;
+  bio?: string;
+  image?: string;
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                  Tuition                                   */
+/* -------------------------------------------------------------------------- */
+
+export type TuitionMode = "online" | "offline" | "hybrid";
+
+export type TuitionStatus = "pending" | "approved" | "rejected";
+
+export type Review = {
+  id?: string;
+  studentEmail: string;
+  studentName?: string;
+  rating: number;
+  feedback?: string;
+  createdAt?: string;
+};
+
+export type Tuition = {
+  _id: string;
+  title: string;
+  subject: string;
+  classLevel: string;
+  mode: TuitionMode;
+  /** Monthly budget / tutor salary offered. */
+  budget: number;
+  description: string;
+  location?: string;
+  daysPerWeek?: number;
+  duration?: string;
+  studentsNeeded?: number;
+  banner?: string;
+  status: TuitionStatus;
+  isActive: boolean;
+  tutorEmail?: string;
+  tutorName?: string;
+  tutorImage?: string | null;
+  reviews?: Review[];
+  averageRating?: number;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+/** Accuracy of the list filters endpoint (`GET /tuitions/filters`). */
+export type TuitionFilters = {
+  subjects: string[];
+  classLevels: string[];
+};
+
+/** Payload accepted by `POST` / `PATCH /tutor/tuitions`. */
+export type TuitionInput = {
+  title: string;
+  subject: string;
+  classLevel: string;
+  mode: TuitionMode;
+  budget: number;
+  description: string;
+  location?: string;
+  daysPerWeek?: number;
+  duration?: string;
+  studentsNeeded?: number;
+  banner?: string;
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                 Application                                */
+/* -------------------------------------------------------------------------- */
+
+export type ApplicationStatus = "pending" | "accepted" | "rejected";
+
+export type Application = {
+  _id: string;
+  tuitionId: string;
+  tuitionTitle?: string;
+  subject?: string;
+  studentEmail: string;
+  studentName?: string;
+  studentImage?: string | null;
+  tutorEmail?: string;
+  message?: string;
+  status: ApplicationStatus;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                  Payment                                   */
+/* -------------------------------------------------------------------------- */
+
+export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
+
+export type Payment = {
+  _id: string;
+  email: string;
+  userName?: string;
+  plan: Plan;
+  amount: number;
+  currency?: string;
+  status: PaymentStatus;
+  sessionId?: string;
+  createdAt?: string;
+};
+
+/** Response from `POST /payments/checkout`. */
+export type CheckoutResponse = {
+  url: string;
+  sessionId?: string;
+};
