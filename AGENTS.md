@@ -15,3 +15,70 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# MentorLagbe [CLIENT] - Agent Handoff
+
+## Project (short)
+Tuition finder platform. Roles: student, tutor, admin. Plans: free, pro (Stripe).
+Client: Next.js App Router + TypeScript + shadcn/ui + BetterAuth + sonner.
+Server (separate repo): Express + MongoDB (collections: users, tuitions, applications, payments).
+API base URL comes from NEXT_PUBLIC_API_URL.
+
+## Rules (follow strictly)
+1. Read ONLY this file first. Do not scan the whole repo. Open only files you need.
+2. Do exactly ONE unchecked task from the checklist below, then STOP.
+3. After the task: run `npm run build` (or `npm run lint` if build is slow). Fix errors.
+4. Then run: `git add -A` and `git commit -m "<type>: <short message>"`.
+   Types: feat, fix, style, refactor, chore, docs. Never commit .env files.
+5. Tick the task in the checklist, update "Session Notes", commit that too (docs: update handoff).
+6. Do NOT push. Do NOT run `/init`. Do NOT rewrite existing working files.
+7. Keep replies short. No long explanations. No repeating code back to me.
+8. Secrets only in .env.local (client) / .env (server). Never hardcode keys.
+9. UI: one consistent theme, same button style, same heading style, equal-height cards, fully responsive.
+10. Use sonner toasts for every submit / CRUD / auth action. Add loading + error states.
+
+## Session Notes (latest first)
+- (empty) 
+
+## Checklist
+- [ ] C1  Inspect package.json. Install missing: better-auth, sonner, lucide-react, next-themes, stripe-js if needed. Add shadcn components as needed (button, card, input, select, dialog, table, badge, dropdown-menu, skeleton, sheet). Create .env.local.example. Set theme colors + fonts in globals.css.
+- [ ] C2  lib: api client (fetch wrapper adding JWT), auth-client (BetterAuth), types. Providers: Toaster, ThemeProvider.
+- [ ] C3  Navbar (logo MentorLagbe, public links, auth state: avatar, name, role badge, Dashboard, Update Profile, Sign Out). Mobile menu.
+- [ ] C4  Footer (logo, tagline, links, contact, copyright, social with new X logo).
+- [ ] C5  Sign Up page (name, email, password, role Student/Tutor, validation, toast).
+- [ ] C6  Sign In page (validation, toast, error). JWT fetched after login. Private routes must NOT redirect to login on reload (wait for session before redirect).
+- [ ] C7  Home: Hero + CTA search.
+- [ ] C8  Home: Featured 6 latest tuitions (equal height cards) from API + skeleton.
+- [ ] C9  Home: How It Works, Top Subjects, Stats, Testimonials.
+- [ ] C10 Home: Pricing section + /pricing page (Free vs Pro for tutor/student).
+- [ ] C11 /tuitions browse: server-side search + filters + pagination, equal-size grid, loading skeleton.
+- [ ] C12 /tuitions/[id] details + Apply modal (students only; tutor/admin see notice; duplicate handled).
+- [ ] C13 Dashboard layout: collapsible sidebar, topbar, profile summary, role-based menu, route guards, responsive.
+- [ ] C14 Shared: /dashboard/profile with ImgBB upload (+ URL fallback).
+- [ ] C15 Student: overview stats + my-applications (cancel pending).
+- [ ] C16 Tutor: overview + post-tuition form (ImgBB banner, plan limit message).
+- [ ] C17 Tutor: my-tuitions CRUD (edit, delete, toggle active, status badges).
+- [ ] C18 Tutor: applicants page (accept/reject).
+- [ ] C19 Admin: overview stats + users role management.
+- [ ] C20 Admin: tuitions approve/reject + transactions table.
+- [ ] C21 Stripe checkout flow from pricing; /payment/success (verify session) and /payment/cancel.
+- [ ] C22 Student bookmarks (saved tuitions tab, free limit 5).
+- [ ] C23 Dark/light toggle across landing + dashboard.
+- [ ] C24 Reviews/ratings for accepted students on tuition details.
+- [ ] C25 loading.tsx for routes, not-found.tsx, error.tsx (Back to Home).
+- [ ] C26 Final polish: responsiveness, alignment, consistent buttons/headings, README, deploy fixes (reload on any route works).
+
+## API Contract (source of truth, do not rename)
+Base: {API_URL}/api. Auth header for protected routes: `Authorization: Bearer <jwt>`.
+Auth: BetterAuth at /api/auth/* (cookie session). GET /api/jwt -> { token } (needs session).
+Users: GET/PATCH /users/me | GET /admin/users | PATCH /admin/users/:id/role
+Public tuitions: GET /tuitions?search=&subject=&classLevel=&mode=&page=1&limit=9 -> { items,total,page,pages }
+  GET /tuitions/latest (6) | GET /tuitions/filters (distinct subjects, classLevels) | GET /tuitions/:id | GET /tuitions/:id/reviews
+Tutor (verifyTutor): POST/GET /tutor/tuitions | PATCH/DELETE /tutor/tuitions/:id | PATCH /tutor/tuitions/:id/toggle
+  GET /tutor/applicants | PATCH /tutor/applications/:id/status | GET /tutor/stats
+Student (verifyStudent): POST/GET /student/applications | DELETE /student/applications/:id (pending only) | GET /student/stats
+  GET /student/bookmarks | POST/DELETE /student/bookmarks/:tuitionId | POST /student/tuitions/:id/reviews
+Admin (verifyAdmin): GET /admin/tuitions | PATCH /admin/tuitions/:id/status | GET /admin/payments | GET /admin/stats
+Payments: POST /payments/checkout (plan from user role) | POST /payments/verify {sessionId} | POST /payments/webhook (raw body)
+Only 4 collections: users (bookmarks[] inside), tuitions (reviews[] inside), applications, payments.
+Errors: JSON { message }. Status codes: 401 no token, 403 wrong role, 404, 409 duplicate, 402/403 plan limit.
