@@ -38,10 +38,10 @@ API base URL comes from NEXT_PUBLIC_API_URL.
 10. Use sonner toasts for every submit / CRUD / auth action. Add loading + error states.
 
 ## Session Notes (latest first)
-- (empty) 
+- C1: deps added (better-auth, sonner, next-themes, framer-motion; lucide-react already present). All needed shadcn components already existed in `src/components/ui` (they import `cn` from the `cn` package, not `@/lib/utils`). Theme lives in `src/app/globals.css`: indigo/violet primary, warm amber accent, lavender-tinted surfaces, full light+dark token set + `@custom-variant dark`. Fonts: Inter (body) + Plus Jakarta Sans (headings) via `next/font`, exposed as `font-sans` / `font-heading`. Shared UI: `Container` + `SectionHeading` in `src/components/shared/` — use these everywhere instead of ad-hoc max-width/heading markup. `.env.local.example` added; `.gitignore` now allows it (`!.env.local.example`). Stripe.js skipped on purpose (checkout returns a redirect URL). Note: `auth` and `better` are stray unused packages in package.json — leave or prune later.
 
 ## Checklist
-- [ ] C1  Inspect package.json. Install missing: better-auth, sonner, lucide-react, next-themes, stripe-js if needed. Add shadcn components as needed (button, card, input, select, dialog, table, badge, dropdown-menu, skeleton, sheet). Create .env.local.example. Set theme colors + fonts in globals.css.
+- [x] C1  Inspect package.json. Install missing: better-auth, sonner, lucide-react, next-themes, stripe-js if needed. Add shadcn components as needed (button, card, input, select, dialog, table, badge, dropdown-menu, skeleton, sheet). Create .env.local.example. Set theme colors + fonts in globals.css.
 - [ ] C2  lib: api client (fetch wrapper adding JWT), auth-client (BetterAuth), types. Providers: Toaster, ThemeProvider.
 - [ ] C3  Navbar (logo MentorLagbe, public links, auth state: avatar, name, role badge, Dashboard, Update Profile, Sign Out). Mobile menu.
 - [ ] C4  Footer (logo, tagline, links, contact, copyright, social with new X logo).
