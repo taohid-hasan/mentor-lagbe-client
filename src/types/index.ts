@@ -57,7 +57,8 @@ export type UpdateProfileInput = {
 /*                                  Tuition                                   */
 /* -------------------------------------------------------------------------- */
 
-export type TuitionMode = "online" | "offline" | "hybrid";
+/** Server writes `mode` as online/offline/both (`hybrid` and `home` are tolerated). */
+export type TuitionMode = "online" | "offline" | "both" | "hybrid" | "home";
 
 export type TuitionStatus = "pending" | "approved" | "rejected";
 
@@ -71,6 +72,8 @@ export type Review = {
 };
 
 export type Tuition = {
+  /** Server adds a string `id` next to the ObjectId `_id`. */
+  id: string;
   _id: string;
   title: string;
   subject: string;
@@ -84,7 +87,7 @@ export type Tuition = {
   duration?: string;
   studentsNeeded?: number;
   banner?: string;
-  status: TuitionStatus;
+  approvalStatus: TuitionStatus;
   isActive: boolean;
   tutorEmail?: string;
   tutorName?: string;
