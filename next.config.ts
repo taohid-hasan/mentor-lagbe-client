@@ -5,6 +5,14 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    remotePatterns: [
+      // Landing / marketing imagery.
+      { protocol: "https", hostname: "images.unsplash.com" },
+      // ImgBB uploads (tuition banners + profile avatars).
+      { protocol: "https", hostname: "i.ibb.co" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

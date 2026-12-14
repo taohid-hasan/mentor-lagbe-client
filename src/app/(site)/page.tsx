@@ -1,3 +1,9 @@
+import { HomeHero } from "@/components/home/hero";
+
 export default function Home() {
-  return <div className="min-h-[60vh]" />;
+  return (
+    <>
+      <HomeHero />
+    </>
+  );
 }
