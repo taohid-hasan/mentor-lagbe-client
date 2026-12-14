@@ -45,7 +45,6 @@ const PROFILE_ITEM: DashboardNavItem = {
   label: "Profile",
   href: "/dashboard/profile",
   icon: UserRound,
-  soon: true,
 };
 
 /** The sidebar menu for each role, in display order. */

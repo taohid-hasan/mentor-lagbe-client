@@ -111,7 +111,11 @@ export function DashboardSidebar({ user, role }: DashboardSidebarProps) {
       </SidebarContent>
 
       <SidebarFooter className="gap-2 border-t border-sidebar-border/70 p-2">
-        <div className="rounded-xl border border-sidebar-border/70 bg-sidebar-accent/40 p-2.5 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0">
+        <Link
+          href="/dashboard/profile"
+          aria-label="Edit your profile"
+          className="rounded-xl border border-sidebar-border/70 bg-sidebar-accent/40 p-2.5 transition-colors hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 focus-visible:outline-none group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0"
+        >
           <div className="flex items-center gap-2.5 group-data-[collapsible=icon]:justify-center">
             <Avatar size="default">
               {user?.image ? (
@@ -140,7 +144,7 @@ export function DashboardSidebar({ user, role }: DashboardSidebarProps) {
               </div>
             </div>
           </div>
-        </div>
+        </Link>
 
         <Button
           type="button"

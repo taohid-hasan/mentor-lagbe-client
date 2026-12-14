@@ -185,14 +185,15 @@ export function DashboardHome({ role }: { role: Role }) {
 
           <Button
             variant="outline"
-            disabled
+            nativeButton={false}
             className="mt-4 h-9 w-full gap-1.5 rounded-full"
+            render={<Link href="/dashboard/profile" />}
           >
             <UserRound />
             Edit profile
           </Button>
           <p className="mt-2 text-center text-[11px] text-muted-foreground">
-            Profile editing arrives in the next update.
+            Update your photo, phone number and bio.
           </p>
         </section>
       </div>
