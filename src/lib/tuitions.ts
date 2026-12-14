@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import type { Paginated, Review, Tuition, TuitionMode, TuitionStatus } from "@/types";
+import type { Paginated, Review, Tuition, TuitionFilters, TuitionMode, TuitionStatus } from "@/types";
 
 /**
  * Tuition API helpers: request shapes, tolerant normalisation and display
@@ -158,4 +158,57 @@ export async function getTuitions(params: {
   const pages = toNumber(payload?.pages) ?? Math.max(1, Math.ceil(total / (params.limit ?? 9)));
 
   return { items, total, page, pages };
+}
+
+/**
+ * Subjects/class levels offered by the browse-page dropdowns.
+ * Used only when the API has no approved tuitions yet, so the filters don't
+ * render as an empty select on a fresh database.
+ */
+export const FALLBACK_SUBJECTS = [
+  "Mathematics",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "English",
+  "IELTS",
+  "Programming",
+  "Bangla",
+];
+
+export const FALLBACK_CLASS_LEVELS = [
+  "Class 6",
+  "Class 7",
+  "Class 8",
+  "Class 9",
+  "Class 10",
+  "SSC",
+  "HSC",
+  "A-Level",
+  "Admission",
+  "IELTS",
+];
+
+function toStringList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+
+  return Array.from(
+    new Set(
+      value
+        .map((item) => (typeof item === "string" ? item.trim() : ""))
+        .filter(Boolean)
+    )
+  ).sort((a, b) => a.localeCompare(b));
+}
+
+/** `GET /tuitions/filters` — distinct approved subjects + class levels. */
+export async function getTuitionFilters(): Promise<TuitionFilters> {
+  const payload = await api.get<Record<string, unknown>>("/tuitions/filters", {
+    auth: false,
+  });
+
+  return {
+    subjects: toStringList(payload?.subjects),
+    classLevels: toStringList(payload?.classLevels),
+  };
 }
