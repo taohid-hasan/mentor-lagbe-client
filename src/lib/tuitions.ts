@@ -1,4 +1,4 @@
-import { api } from "@/lib/api";
+import { api, isApiError } from "@/lib/api";
 import type { Paginated, Review, Tuition, TuitionFilters, TuitionMode, TuitionStatus } from "@/types";
 
 /**
@@ -130,6 +130,31 @@ export async function getLatestTuitions(limit = 6): Promise<Tuition[]> {
 }
 
 export type TuitionListResult = Paginated<Tuition>;
+
+/**
+ * `GET /tuitions/:id` — a single approved, active tuition.
+ * `null` when the id is malformed or the tuition is missing/unpublished, so the
+ * page can render `notFound()`.
+ */
+export async function getTuitionById(id: string): Promise<Tuition | null> {
+  try {
+    const payload = await api.get<{ item?: unknown }>(
+      `/tuitions/${encodeURIComponent(id)}`,
+      { auth: false }
+    );
+
+    const raw = payload?.item ?? payload;
+    if (!raw) return null;
+
+    const tuition = normalizeTuition(raw);
+    return tuition.id ? tuition : null;
+  } catch (error) {
+    if (isApiError(error) && (error.status === 404 || error.status === 400)) {
+      return null;
+    }
+    throw error;
+  }
+}
 
 /** `GET /tuitions` — filtered + paginated list (public, used by C11). */
 export async function getTuitions(params: {

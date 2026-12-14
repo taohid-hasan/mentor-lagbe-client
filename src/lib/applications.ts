@@ -1,0 +1,74 @@
+import { api, isApiError } from "@/lib/api";
+import type { Application, ApplicationStatus } from "@/types";
+
+/** `POST /student/applications` body (student phone + schedule + note). */
+export type ApplyToTuitionInput = {
+  tuitionId: string;
+  studentPhone: string;
+  preferredSchedule: string;
+  studentNote?: string;
+};
+
+const STATUSES: ApplicationStatus[] = ["pending", "accepted", "rejected"];
+
+function asString(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value : undefined;
+}
+
+function normalizeApplication(raw: unknown): Application {
+  const doc = (raw ?? {}) as Record<string, unknown>;
+  const status = STATUSES.includes(doc.status as ApplicationStatus)
+    ? (doc.status as ApplicationStatus)
+    : "pending";
+
+  return {
+    _id: asString(doc.id) ?? asString(doc._id) ?? "",
+    tuitionId: asString(doc.tuitionId) ?? "",
+    tuitionTitle: asString(doc.tuitionTitle),
+    subject: asString(doc.subject),
+    studentEmail: asString(doc.studentEmail) ?? "",
+    studentName: asString(doc.studentName),
+    studentImage: asString(doc.studentImage) ?? null,
+    tutorEmail: asString(doc.tutorEmail),
+    message: asString(doc.studentNote) ?? asString(doc.message),
+    status,
+    createdAt: asString(doc.appliedAt) ?? asString(doc.createdAt),
+    updatedAt: asString(doc.updatedAt),
+  };
+}
+
+function extractItems(payload: unknown): unknown[] {
+  if (Array.isArray(payload)) return payload;
+  if (payload && typeof payload === "object") {
+    const record = payload as { items?: unknown; applications?: unknown };
+    if (Array.isArray(record.items)) return record.items;
+    if (Array.isArray(record.applications)) return record.applications;
+  }
+  return [];
+}
+
+/** `GET /student/applications` — the signed-in student's applications. */
+export async function getStudentApplications(): Promise<Application[]> {
+  const payload = await api.get<unknown>("/student/applications");
+
+  return extractItems(payload)
+    .map(normalizeApplication)
+    .filter((application) => Boolean(application.tuitionId));
+}
+
+/** `POST /student/applications` — 409 when the student already applied. */
+export async function applyToTuition(
+  input: ApplyToTuitionInput
+): Promise<Application> {
+  const payload = await api.post<unknown>("/student/applications", {
+    body: input,
+  });
+
+  const record = (payload ?? {}) as { item?: unknown };
+  return normalizeApplication(record.item ?? payload);
+}
+
+/** The server answers `409` when this student already applied to the tuition. */
+export function isDuplicateApplicationError(error: unknown): boolean {
+  return isApiError(error) && error.status === 409;
+}
