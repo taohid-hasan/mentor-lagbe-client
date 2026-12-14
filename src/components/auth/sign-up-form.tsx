@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { clearJwtCache, getErrorMessage } from "@/lib/api";
+import { dashboardPathFor } from "@/lib/dashboard";
 import { signUpSchema, type SignUpValues } from "@/lib/validations/auth";
 import { cn } from "@/lib/utils";
 
@@ -75,7 +76,7 @@ export function SignUpForm() {
         description: `Welcome to MentorLagbe, ${payload.name.split(" ")[0]}!`,
       });
 
-      router.push("/dashboard");
+      router.push(dashboardPathFor(values.role));
       router.refresh();
     } catch (error) {
       const message = getErrorMessage(
