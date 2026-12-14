@@ -8,15 +8,11 @@ import { Logo } from "@/components/shared/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { isNavLinkActive, NAV_LINKS } from "@/components/layout/nav-links";
 import { UserMenu } from "@/components/layout/user-menu";
+import { ThemeToggleSlot } from "@/components/shared/theme-toggle-slot";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
-
-/** Reserved slot for the theme toggle (wired up in C23). */
-function ThemeToggleSlot() {
-  return <div data-slot="theme-toggle-slot" className="hidden size-9 lg:block" aria-hidden />;
-}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -52,7 +48,7 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-2">
-          <ThemeToggleSlot />
+          <ThemeToggleSlot className="hidden lg:block" />
 
           <div className="hidden items-center gap-2 lg:flex">
             {isPending ? (
@@ -64,10 +60,16 @@ export function SiteHeader() {
               <UserMenu user={user} />
             ) : (
               <>
-                <Button variant="ghost" render={<Link href="/sign-in" />}>
+                <Button
+                  variant="ghost"
+                  nativeButton={false}
+                  render={<Link href="/sign-in" />}
+                >
                   Sign In
                 </Button>
-                <Button render={<Link href="/sign-up" />}>Sign Up</Button>
+                <Button nativeButton={false} render={<Link href="/sign-up" />}>
+                  Sign Up
+                </Button>
               </>
             )}
           </div>

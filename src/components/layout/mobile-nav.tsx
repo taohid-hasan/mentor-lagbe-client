@@ -144,10 +144,19 @@ export function MobileNav({ user, isPending }: MobileNavProps) {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="outline" onClick={close} render={<Link href="/sign-in" />}>
+              <Button
+                variant="outline"
+                nativeButton={false}
+                onClick={close}
+                render={<Link href="/sign-in" />}
+              >
                 Sign In
               </Button>
-              <Button onClick={close} render={<Link href="/sign-up" />}>
+              <Button
+                nativeButton={false}
+                onClick={close}
+                render={<Link href="/sign-up" />}
+              >
                 Sign Up
               </Button>
             </div>

@@ -2,14 +2,16 @@ import type { Role } from "@/types";
 
 /**
  * Post-auth landing page for each role.
- * There is one `/dashboard` route whose navigation and content adapt to the
- * role, so every role resolves to the same path — centralised here so the
- * mapping only lives in one place if role-specific dashboards are added.
+ *
+ * Every role has its own nested dashboard (`/dashboard/student`,
+ * `/dashboard/tutor`, `/dashboard/admin`) so sub-routes can be guarded by role;
+ * `/dashboard` itself only redirects to the matching one. Centralised here so
+ * sign-in, sign-up, the guards and the sidebar all agree.
  */
 export const DASHBOARD_PATH: Record<Role, string> = {
-  student: "/dashboard",
-  tutor: "/dashboard",
-  admin: "/dashboard",
+  student: "/dashboard/student",
+  tutor: "/dashboard/tutor",
+  admin: "/dashboard/admin",
 };
 
 export function dashboardPathFor(role?: Role | null): string {
