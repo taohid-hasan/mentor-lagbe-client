@@ -5,6 +5,10 @@ import {
   FeaturedTuitionsFallback,
 } from "@/components/home/featured-tuitions";
 import { HomeHero } from "@/components/home/hero";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { PlatformStats } from "@/components/home/platform-stats";
+import { Testimonials } from "@/components/home/testimonials";
+import { TopSubjects } from "@/components/home/top-subjects";
 
 export default function Home() {
   return (
@@ -13,6 +17,10 @@ export default function Home() {
       <Suspense fallback={<FeaturedTuitionsFallback />}>
         <FeaturedTuitions />
       </Suspense>
+      <HowItWorks />
+      <TopSubjects />
+      <PlatformStats />
+      <Testimonials />
     </>
   );
 }
