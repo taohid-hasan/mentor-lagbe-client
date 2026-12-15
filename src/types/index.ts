@@ -138,6 +138,8 @@ export type Application = {
   studentEmail: string;
   studentName?: string;
   studentImage?: string | null;
+  studentPhone?: string;
+  preferredSchedule?: string;
   tutorEmail?: string;
   tutorName?: string;
   message?: string;

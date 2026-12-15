@@ -49,7 +49,6 @@ const QUICK_ACTIONS: QuickAction[] = [
     description: "Review students and accept or reject requests.",
     href: "/dashboard/tutor/applicants",
     icon: Users,
-    soon: true,
   },
   {
     label: "Edit profile",

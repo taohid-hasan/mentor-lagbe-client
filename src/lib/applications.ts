@@ -35,6 +35,8 @@ function normalizeApplication(raw: unknown): Application {
     studentEmail: asString(doc.studentEmail) ?? "",
     studentName: asString(doc.studentName),
     studentImage: asString(doc.studentImage) ?? null,
+    studentPhone: asString(doc.studentPhone),
+    preferredSchedule: asString(doc.preferredSchedule),
     tutorEmail: asString(doc.tutorEmail),
     tutorName: asString(doc.tutorName),
     message: asString(doc.studentNote) ?? asString(doc.message),
@@ -88,4 +90,32 @@ export async function cancelApplication(applicationId: string): Promise<void> {
 /** The server answers `409` when this student already applied to the tuition. */
 export function isDuplicateApplicationError(error: unknown): boolean {
   return isApiError(error) && error.status === 409;
+}
+
+/** `GET /tutor/applicants` — students who applied to the signed-in tutor's tuitions. */
+export async function getTutorApplicants(): Promise<Application[]> {
+  const payload = await api.get<unknown>("/tutor/applicants");
+
+  return extractItems(payload)
+    .map(normalizeApplication)
+    .filter((application) => Boolean(application._id));
+}
+
+/** Tutor decisions accepted by `PATCH /tutor/applications/:id/status`. */
+export type TutorDecision = Extract<ApplicationStatus, "accepted" | "rejected">;
+
+/**
+ * `PATCH /tutor/applications/:id/status` — accept or reject an application.
+ * Returns the updated application as saved by the server.
+ */
+export async function updateApplicationStatus(
+  applicationId: string,
+  status: TutorDecision
+): Promise<Application> {
+  const payload = await api.patch<{ item?: unknown }>(
+    `/tutor/applications/${encodeURIComponent(applicationId)}/status`,
+    { body: { status } }
+  );
+
+  return normalizeApplication(payload?.item ?? payload);
 }
