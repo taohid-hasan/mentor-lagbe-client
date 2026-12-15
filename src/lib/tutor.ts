@@ -36,6 +36,36 @@ export async function createTuition(input: TuitionInput): Promise<Tuition> {
   return normalizeTuition(payload?.item ?? payload);
 }
 
+/** `PATCH /tutor/tuitions/:id` — updates any subset of the tuition fields. */
+export async function updateTuition(
+  id: string,
+  input: Partial<TuitionInput>
+): Promise<Tuition> {
+  const payload = await api.patch<{ item?: unknown }>(
+    `/tutor/tuitions/${encodeURIComponent(id)}`,
+    { body: input }
+  );
+
+  return normalizeTuition(payload?.item ?? payload);
+}
+
+/** `DELETE /tutor/tuitions/:id` — permanently removes one of the tutor's posts. */
+export async function deleteTuition(id: string): Promise<void> {
+  await api.delete(`/tutor/tuitions/${encodeURIComponent(id)}`);
+}
+
+/**
+ * `PATCH /tutor/tuitions/:id/toggle` — flips `isActive` (Open ↔ Closed).
+ * Returns the updated tuition as saved by the server.
+ */
+export async function toggleTuitionActive(id: string): Promise<Tuition> {
+  const payload = await api.patch<{ item?: unknown }>(
+    `/tutor/tuitions/${encodeURIComponent(id)}/toggle`
+  );
+
+  return normalizeTuition(payload?.item ?? payload);
+}
+
 /** `true` when the API rejected a post because the plan's limit was reached. */
 export function isPlanLimitError(error: unknown): boolean {
   if (!isApiError(error)) return false;

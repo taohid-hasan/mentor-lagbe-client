@@ -40,10 +40,9 @@ const QUICK_ACTIONS: QuickAction[] = [
   },
   {
     label: "My tuitions",
-    description: "Edit, pause or delete the posts you've created.",
-    href: "/dashboard/tutor/tuitions",
+    description: "Edit, close or delete the posts you've created.",
+    href: "/dashboard/tutor/my-tuitions",
     icon: ListChecks,
-    soon: true,
   },
   {
     label: "Applicants",

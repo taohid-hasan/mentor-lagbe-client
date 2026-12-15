@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import {
-  ChevronDown,
   Info,
   Loader2,
   RotateCcw,
@@ -16,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { StyledSelect } from "@/components/dashboard/tutor/styled-select";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { ImageUploader } from "@/components/shared/image-uploader";
 import { Button } from "@/components/ui/button";
@@ -43,7 +43,6 @@ import {
   postTuitionSchema,
   type PostTuitionValues,
 } from "@/lib/validations/tuition";
-import { cn } from "@/lib/utils";
 
 const FORM_DEFAULTS: PostTuitionValues = {
   title: "",
@@ -56,27 +55,6 @@ const FORM_DEFAULTS: PostTuitionValues = {
   description: "",
   bannerImage: "",
 };
-
-function StyledSelect({
-  className,
-  ...props
-}: React.ComponentProps<"select">) {
-  return (
-    <div className="relative">
-      <select
-        className={cn(
-          "h-10 w-full appearance-none rounded-lg border border-input bg-background pr-8 pl-2.5 text-sm text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30",
-          className
-        )}
-        {...props}
-      />
-      <ChevronDown
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-      />
-    </div>
-  );
-}
 
 /**
  * `/dashboard/tutor/post-tuition` form.
@@ -159,7 +137,7 @@ export function PostTuitionForm() {
         description:
           "It's pending admin approval — track its status in My tuitions.",
       });
-      router.push("/dashboard/tutor/tuitions");
+      router.push("/dashboard/tutor/my-tuitions");
     } catch (error) {
       const message = getErrorMessage(error, "We couldn't post your tuition.");
       setError("root", { message });

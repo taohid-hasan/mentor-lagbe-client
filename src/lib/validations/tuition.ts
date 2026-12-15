@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { Tuition } from "@/types";
+
 /**
  * Post-tuition form schema. Mirrors the server's `POST /tutor/tuitions`
  * rules (title ≤150, subject/classLevel ≤80, location ≤150, description ≤2000,
@@ -67,3 +69,28 @@ export const postTuitionSchema = z.object({
 });
 
 export type PostTuitionValues = z.infer<typeof postTuitionSchema>;
+
+/** Edit dialog reuses the exact same rules (the server PATCH accepts all fields). */
+export const editTuitionSchema = postTuitionSchema;
+export type EditTuitionValues = PostTuitionValues;
+
+/** Maps a tutor's existing tuition into edit-dialog defaults. */
+export function tuitionToFormValues(tuition: Tuition): EditTuitionValues {
+  const days = tuition.daysPerWeek;
+  const daysValue =
+    typeof days === "number" && Number.isInteger(days) && days >= 1 && days <= 7
+      ? String(days)
+      : "3";
+
+  return {
+    title: tuition.title === "Untitled tuition" ? "" : tuition.title,
+    subject: tuition.subject === "General" ? "" : tuition.subject,
+    classLevel: tuition.classLevel === "Any class" ? "" : tuition.classLevel,
+    mode: tuition.mode === "offline" ? "Offline" : "Online",
+    location: tuition.location ?? "",
+    monthlyFee: tuition.budget > 0 ? String(tuition.budget) : "",
+    daysPerWeek: daysValue as EditTuitionValues["daysPerWeek"],
+    description: tuition.description,
+    bannerImage: tuition.banner ?? "",
+  };
+}

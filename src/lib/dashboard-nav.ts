@@ -81,9 +81,8 @@ export const DASHBOARD_NAV: Record<Role, DashboardNavSection[]> = {
         },
         {
           label: "My tuitions",
-          href: "/dashboard/tutor/tuitions",
+          href: "/dashboard/tutor/my-tuitions",
           icon: ListChecks,
-          soon: true,
         },
         {
           label: "Applicants",
