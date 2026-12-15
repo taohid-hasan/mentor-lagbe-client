@@ -62,3 +62,40 @@ export async function getTutorStats(): Promise<TutorStats> {
 
   return normalizeTutorStats(record.stats ?? payload);
 }
+
+/** Shape returned by `GET /admin/stats`. */
+export type AdminStats = {
+  totalUsers: number;
+  totalTutors: number;
+  pendingTuitions: number;
+  approvedTuitions: number;
+  /** Total paid revenue in USD (server stores Stripe amounts as dollars). */
+  totalRevenue: number;
+};
+
+function asMoney(value: unknown): number {
+  const parsed = typeof value === "string" ? Number(value) : value;
+  return typeof parsed === "number" && Number.isFinite(parsed) && parsed >= 0
+    ? parsed
+    : 0;
+}
+
+function normalizeAdminStats(raw: unknown): AdminStats {
+  const doc = (raw ?? {}) as Record<string, unknown>;
+
+  return {
+    totalUsers: asCount(doc.totalUsers),
+    totalTutors: asCount(doc.totalTutors),
+    pendingTuitions: asCount(doc.pendingTuitions),
+    approvedTuitions: asCount(doc.approvedTuitions),
+    totalRevenue: asMoney(doc.totalRevenue),
+  };
+}
+
+/** Platform-wide user, tuition approval and revenue counters for admins. */
+export async function getAdminStats(): Promise<AdminStats> {
+  const payload = await api.get<unknown>("/admin/stats");
+  const record = (payload ?? {}) as { stats?: unknown };
+
+  return normalizeAdminStats(record.stats ?? payload);
+}

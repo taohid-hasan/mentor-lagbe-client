@@ -102,7 +102,6 @@ export const DASHBOARD_NAV: Record<Role, DashboardNavSection[]> = {
           label: "Users",
           href: "/dashboard/admin/users",
           icon: Users,
-          soon: true,
         },
         {
           label: "Tuition approvals",
