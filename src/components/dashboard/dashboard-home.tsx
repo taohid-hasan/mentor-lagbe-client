@@ -1,22 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import {
-  BadgeCheck,
-  CalendarDays,
-  Search,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
+import { BadgeCheck, CalendarDays, Search, Sparkles } from "lucide-react";
 
-import { RoleBadge } from "@/components/shared/role-badge";
+import { AccountCard } from "@/components/dashboard/account-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { StatCard } from "@/components/dashboard/stat-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { ROLE_LABELS, roleNavItems } from "@/lib/dashboard-nav";import { formatDate, initialsOf } from "@/lib/format";
+import { ROLE_LABELS, roleNavItems } from "@/lib/dashboard-nav";
+import { formatDate } from "@/lib/format";
 import type { Role } from "@/types";
 
 const ROLE_DESCRIPTIONS: Record<Role, string> = {
@@ -142,60 +136,7 @@ export function DashboardHome({ role }: { role: Role }) {
           </p>
         </section>
 
-        <section
-          aria-labelledby="account-heading"
-          className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"
-        >
-          <h2
-            id="account-heading"
-            className="font-heading text-base font-semibold text-foreground"
-          >
-            Your account
-          </h2>
-
-          <div className="mt-4 flex items-center gap-3">
-            <Avatar size="lg">
-              {user?.image ? (
-                <AvatarImage src={user.image} alt={user.name} />
-              ) : null}
-              <AvatarFallback className="bg-primary/10 text-sm font-semibold text-primary">
-                {initialsOf(user?.name)}
-              </AvatarFallback>
-            </Avatar>
-
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-foreground">
-                {user?.name ?? "Signed in"}
-              </p>
-              <p className="truncate text-xs text-muted-foreground">
-                {user?.email}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-3 flex items-center gap-1.5">
-            <RoleBadge role={user?.role} />
-            <Badge
-              variant="outline"
-              className="h-5 rounded-full px-2 text-[10px] font-semibold tracking-wide uppercase"
-            >
-              {user?.plan ?? "free"}
-            </Badge>
-          </div>
-
-          <Button
-            variant="outline"
-            nativeButton={false}
-            className="mt-4 h-9 w-full gap-1.5 rounded-full"
-            render={<Link href="/dashboard/profile" />}
-          >
-            <UserRound />
-            Edit profile
-          </Button>
-          <p className="mt-2 text-center text-[11px] text-muted-foreground">
-            Update your photo, phone number and bio.
-          </p>
-        </section>
+        <AccountCard user={user} />
       </div>
     </div>
   );

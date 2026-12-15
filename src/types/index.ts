@@ -130,10 +130,13 @@ export type Application = {
   tuitionId: string;
   tuitionTitle?: string;
   subject?: string;
+  /** Monthly fee of the tuition when the student applied. */
+  monthlyFee?: number;
   studentEmail: string;
   studentName?: string;
   studentImage?: string | null;
   tutorEmail?: string;
+  tutorName?: string;
   message?: string;
   status: ApplicationStatus;
   createdAt?: string;

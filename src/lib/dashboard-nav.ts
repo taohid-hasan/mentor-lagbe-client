@@ -56,9 +56,8 @@ export const DASHBOARD_NAV: Record<Role, DashboardNavSection[]> = {
         ROLE_HOME.student,
         {
           label: "My applications",
-          href: "/dashboard/student/applications",
+          href: "/dashboard/student/my-applications",
           icon: FileText,
-          soon: true,
         },
         {
           label: "Saved tuitions",

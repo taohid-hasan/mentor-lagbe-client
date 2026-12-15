@@ -1,8 +1,8 @@
-import { DashboardHome } from "@/components/dashboard/dashboard-home";
+import { StudentOverview } from "@/components/dashboard/student/student-overview";
 
 /** Session-driven screen: it settles in the browser, so it may block. */
 export const instant = false;
 
 export default function StudentDashboardPage() {
-  return <DashboardHome role="student" />;
+  return <StudentOverview />;
 }

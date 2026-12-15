@@ -15,6 +15,11 @@ function asString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value : undefined;
 }
 
+function asNumber(value: unknown): number | undefined {
+  const parsed = typeof value === "string" ? Number(value) : value;
+  return typeof parsed === "number" && Number.isFinite(parsed) ? parsed : undefined;
+}
+
 function normalizeApplication(raw: unknown): Application {
   const doc = (raw ?? {}) as Record<string, unknown>;
   const status = STATUSES.includes(doc.status as ApplicationStatus)
@@ -26,10 +31,12 @@ function normalizeApplication(raw: unknown): Application {
     tuitionId: asString(doc.tuitionId) ?? "",
     tuitionTitle: asString(doc.tuitionTitle),
     subject: asString(doc.subject),
+    monthlyFee: asNumber(doc.monthlyFee) ?? asNumber(doc.budget) ?? asNumber(doc.salary),
     studentEmail: asString(doc.studentEmail) ?? "",
     studentName: asString(doc.studentName),
     studentImage: asString(doc.studentImage) ?? null,
     tutorEmail: asString(doc.tutorEmail),
+    tutorName: asString(doc.tutorName),
     message: asString(doc.studentNote) ?? asString(doc.message),
     status,
     createdAt: asString(doc.appliedAt) ?? asString(doc.createdAt),
@@ -66,6 +73,16 @@ export async function applyToTuition(
 
   const record = (payload ?? {}) as { item?: unknown };
   return normalizeApplication(record.item ?? payload);
+}
+
+/**
+ * `DELETE /student/applications/:id` — withdraws a pending application.
+ * The API answers `400` if the tutor already accepted or rejected it.
+ */
+export async function cancelApplication(applicationId: string): Promise<void> {
+  await api.delete<unknown>(
+    `/student/applications/${encodeURIComponent(applicationId)}`
+  );
 }
 
 /** The server answers `409` when this student already applied to the tuition. */
