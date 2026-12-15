@@ -104,19 +104,22 @@ export type TuitionFilters = {
   classLevels: string[];
 };
 
-/** Payload accepted by `POST` / `PATCH /tutor/tuitions`. */
+/**
+ * Payload accepted by `POST /tutor/tuitions` (and, partially, by
+ * `PATCH /tutor/tuitions/:id`). The server normalises `mode` to "Online" or
+ * "Offline", requires a positive `monthlyFee` and accepts 1–7 `daysPerWeek`.
+ */
 export type TuitionInput = {
   title: string;
   subject: string;
   classLevel: string;
-  mode: TuitionMode;
-  budget: number;
+  mode: "Online" | "Offline";
+  location: string;
+  monthlyFee: number;
+  daysPerWeek: number;
   description: string;
-  location?: string;
-  daysPerWeek?: number;
-  duration?: string;
-  studentsNeeded?: number;
-  banner?: string;
+  /** ImgBB URL shown as the tuition banner; empty string clears it. */
+  bannerImage?: string;
 };
 
 /* -------------------------------------------------------------------------- */

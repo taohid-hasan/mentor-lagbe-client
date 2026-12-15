@@ -201,7 +201,7 @@ export function StudentOverview() {
       <div className="grid gap-4 lg:grid-cols-3">
         <section
           aria-labelledby="quick-actions-heading"
-          className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm lg:col-span-2"
+          className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 shadow-sm lg:col-span-2"
         >
           <h2
             id="quick-actions-heading"
@@ -213,7 +213,7 @@ export function StudentOverview() {
             Everything you need to keep your tuition search moving.
           </p>
 
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2">
             {QUICK_ACTIONS.map((action) => {
               const Icon = action.icon;
               const body = (
@@ -247,7 +247,7 @@ export function StudentOverview() {
               );
 
               return (
-                <li key={action.href} className="h-full">
+                <li key={action.href} className="h-full min-w-0">
                   {action.soon ? (
                     <div
                       aria-disabled

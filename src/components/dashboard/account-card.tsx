@@ -16,7 +16,7 @@ export function AccountCard({ user }: { user: User | null | undefined }) {
   return (
     <section
       aria-labelledby="account-heading"
-      className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"
+      className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 shadow-sm"
     >
       <h2
         id="account-heading"

@@ -35,3 +35,30 @@ export async function getStudentStats(): Promise<StudentStats> {
 
   return normalizeStudentStats(record.stats ?? payload);
 }
+
+/** Shape returned by `GET /tutor/stats`. */
+export type TutorStats = {
+  totalTuitions: number;
+  activeApproved: number;
+  totalApplicants: number;
+  plan: Plan;
+};
+
+function normalizeTutorStats(raw: unknown): TutorStats {
+  const doc = (raw ?? {}) as Record<string, unknown>;
+
+  return {
+    totalTuitions: asCount(doc.totalTuitions),
+    activeApproved: asCount(doc.activeApproved),
+    totalApplicants: asCount(doc.totalApplicants),
+    plan: doc.plan === "pro" ? "pro" : "free",
+  };
+}
+
+/** Tuition + applicant counters and plan for the signed-in tutor. */
+export async function getTutorStats(): Promise<TutorStats> {
+  const payload = await api.get<unknown>("/tutor/stats");
+  const record = (payload ?? {}) as { stats?: unknown };
+
+  return normalizeTutorStats(record.stats ?? payload);
+}

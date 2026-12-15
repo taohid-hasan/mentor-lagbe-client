@@ -76,9 +76,8 @@ export const DASHBOARD_NAV: Record<Role, DashboardNavSection[]> = {
         ROLE_HOME.tutor,
         {
           label: "Post a tuition",
-          href: "/dashboard/tutor/new",
+          href: "/dashboard/tutor/post-tuition",
           icon: PlusCircle,
-          soon: true,
         },
         {
           label: "My tuitions",
