@@ -6,8 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
-  Bookmark,
-  BookmarkCheck,
   CheckCircle2,
   Info,
   Loader2,
@@ -16,6 +14,7 @@ import {
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
+import { BookmarkButton } from "@/components/tuition/bookmark-button";
 import {
   Dialog,
   DialogClose,
@@ -39,8 +38,7 @@ import {
   getStudentApplications,
   isDuplicateApplicationError,
 } from "@/lib/applications";
-import { api, getErrorMessage, isApiError } from "@/lib/api";
-import { cn } from "@/lib/utils";
+import { getErrorMessage } from "@/lib/api";
 
 const applySchema = z.object({
   studentPhone: z
@@ -78,8 +76,6 @@ export function TuitionApplyPanel({ tuitionId, tuitionTitle }: TuitionApplyPanel
   const { user, role } = useAuth();
   const [open, setOpen] = useState(false);
   const [applied, setApplied] = useState<boolean | null>(null);
-  const [saved, setSaved] = useState(false);
-  const [savingBookmark, setSavingBookmark] = useState(false);
 
   const isStudent = role === "student";
 
@@ -149,35 +145,6 @@ export function TuitionApplyPanel({ tuitionId, tuitionTitle }: TuitionApplyPanel
     }
   });
 
-  const toggleBookmark = async () => {
-    if (savingBookmark) return;
-
-    const next = !saved;
-    setSavingBookmark(true);
-    setSaved(next);
-
-    try {
-      if (next) await api.post(`/student/bookmarks/${tuitionId}`);
-      else await api.delete(`/student/bookmarks/${tuitionId}`);
-
-      toast.success(next ? "Saved to bookmarks" : "Removed from bookmarks");
-    } catch (error) {
-      setSaved(!next);
-
-      if (isApiError(error) && error.status === 404) {
-        toast.info("Bookmarks are coming soon", {
-          description: "Saving tuitions will be enabled in a later update.",
-        });
-      } else {
-        toast.error("Couldn't update bookmarks", {
-          description: getErrorMessage(error, "Please try again."),
-        });
-      }
-    } finally {
-      setSavingBookmark(false);
-    }
-  };
-
   return (
     <div className="space-y-4">
       {!user ? (
@@ -239,20 +206,11 @@ export function TuitionApplyPanel({ tuitionId, tuitionTitle }: TuitionApplyPanel
       )}
 
       {isStudent ? (
-        <button
-          type="button"
-          onClick={toggleBookmark}
-          aria-pressed={saved}
-          disabled={savingBookmark}
-          className={cn(
-            "inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-border text-sm font-medium transition-colors",
-            "hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-            saved && "border-primary/40 text-primary"
-          )}
-        >
-          {saved ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
-          {saved ? "Saved" : "Save for later"}
-        </button>
+        <BookmarkButton
+          tuitionId={tuitionId}
+          tuitionTitle={tuitionTitle}
+          variant="panel"
+        />
       ) : null}
 
       <Dialog open={open} onOpenChange={setOpen}>

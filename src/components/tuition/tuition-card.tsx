@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BookOpen, Clock, MapPin, Star } from "lucide-react";
 
 import { VerifiedBadge } from "@/components/shared/verified-badge";
+import { BookmarkButton } from "@/components/tuition/bookmark-button";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { initialsOf } from "@/lib/format";
@@ -67,6 +68,12 @@ export function TuitionCard({ tuition, className }: TuitionCardProps) {
           <BookOpen aria-hidden className="size-3" />
           {needs} {needs === 1 ? "student" : "students"}
         </span>
+
+        <BookmarkButton
+          tuitionId={tuition.id}
+          tuitionTitle={tuition.title}
+          className="absolute right-3 bottom-3"
+        />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">

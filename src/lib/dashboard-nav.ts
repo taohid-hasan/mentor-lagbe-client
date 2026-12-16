@@ -61,9 +61,8 @@ export const DASHBOARD_NAV: Record<Role, DashboardNavSection[]> = {
         },
         {
           label: "Saved tuitions",
-          href: "/dashboard/student/bookmarks",
+          href: "/dashboard/student/saved",
           icon: Bookmark,
-          soon: true,
         },
       ],
     },

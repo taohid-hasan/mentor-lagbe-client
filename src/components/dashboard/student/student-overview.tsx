@@ -47,9 +47,8 @@ const QUICK_ACTIONS: QuickAction[] = [
   {
     label: "Saved tuitions",
     description: "Your bookmarked tuitions in one place.",
-    href: "/dashboard/student/bookmarks",
+    href: "/dashboard/student/saved",
     icon: Bookmark,
-    soon: true,
   },
   {
     label: "Edit profile",
