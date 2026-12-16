@@ -7,14 +7,26 @@ import {
   LayoutDashboard,
   Loader2,
   RefreshCw,
+  Search,
   ShieldCheck,
   Users,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/dashboard/page-header";
 import { StyledSelect } from "@/components/dashboard/tutor/styled-select";
 import { RoleBadge } from "@/components/shared/role-badge";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +37,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -62,6 +75,10 @@ function planLabel(user: User): string {
   return user.plan === "pro" ? "Pro" : "Free";
 }
 
+function roleLabel(role: Role): string {
+  return ROLE_OPTIONS.find((option) => option.value === role)?.label ?? role;
+}
+
 /** `/dashboard/admin/users` — every account + role management. */
 export function AdminUsers() {
   const { user: sessionUser } = useAuth();
@@ -69,7 +86,12 @@ export function AdminUsers() {
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [filter, setFilter] = useState<RoleFilter>("all");
+  const [query, setQuery] = useState("");
   const [updatingIds, setUpdatingIds] = useState<string[]>([]);
+  const [pendingChange, setPendingChange] = useState<{
+    user: User;
+    role: Role;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -100,8 +122,17 @@ export function AdminUsers() {
     admin: users?.filter((item) => item.role === "admin").length ?? 0,
   };
 
+  const normalizedQuery = query.trim().toLowerCase();
   const visible =
-    users?.filter((item) => filter === "all" || item.role === filter) ?? [];
+    users?.filter((item) => {
+      if (filter !== "all" && item.role !== filter) return false;
+      if (!normalizedQuery) return true;
+      return `${item.name ?? ""} ${item.email}`.toLowerCase().includes(normalizedQuery);
+    }) ?? [];
+  const filtering = filter !== "all" || normalizedQuery.length > 0;
+  const roleSaving = pendingChange
+    ? updatingIds.includes(pendingChange.user.id)
+    : false;
 
   function retry() {
     setUsers(null);
@@ -109,8 +140,19 @@ export function AdminUsers() {
     setReloadKey((key) => key + 1);
   }
 
-  async function handleRoleChange(target: User, role: Role) {
+  function requestRoleChange(target: User, role: Role) {
     if (target.role === role || updatingIds.includes(target.id)) return;
+    setPendingChange({ user: target, role });
+  }
+
+  async function confirmRoleChange() {
+    if (!pendingChange) return;
+
+    const { user: target, role } = pendingChange;
+    if (target.role === role || updatingIds.includes(target.id)) {
+      setPendingChange(null);
+      return;
+    }
 
     const previousRole = target.role;
     const label = nameOf(target);
@@ -134,10 +176,9 @@ export function AdminUsers() {
               : item
           ) ?? items
       );
-      const roleLabel =
-        ROLE_OPTIONS.find((option) => option.value === role)?.label ?? role;
+      const nextLabel = roleLabel(role);
       toast.success("Role updated", {
-        description: `${label} is now ${roleLabel === "Admin" ? "an" : "a"} ${roleLabel}.`,
+        description: `${label} is now ${nextLabel === "Admin" ? "an" : "a"} ${nextLabel}.`,
       });
     } catch (reason) {
       setUsers(
@@ -151,6 +192,7 @@ export function AdminUsers() {
       });
     } finally {
       setUpdatingIds((ids) => ids.filter((id) => id !== target.id));
+      setPendingChange(null);
     }
   }
 
@@ -225,7 +267,7 @@ export function AdminUsers() {
 
       {users && users.length > 0 ? (
         <div className="flex min-w-0 flex-col gap-4">
-          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-col gap-3">
             <p className="text-sm text-muted-foreground">
               {users.length} {users.length === 1 ? "user" : "users"} ·{" "}
               {counts.student} {counts.student === 1 ? "student" : "students"} ·{" "}
@@ -233,41 +275,75 @@ export function AdminUsers() {
               {counts.admin} {counts.admin === 1 ? "admin" : "admins"}
             </p>
 
-            <div
-              role="group"
-              aria-label="Filter users by role"
-              className="flex flex-wrap items-center gap-1.5"
-            >
-              {FILTERS.map((option) => {
-                const active = filter === option.value;
-                return (
+            <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative w-full sm:max-w-xs">
+                <Search
+                  aria-hidden
+                  className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                />
+                <Input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search by name or email"
+                  aria-label="Search users"
+                  className="h-9 rounded-full pr-9 pl-9 text-sm [&::-webkit-search-cancel-button]:appearance-none"
+                />
+                {query ? (
                   <button
-                    key={option.value}
                     type="button"
-                    aria-pressed={active}
-                    onClick={() => setFilter(option.value)}
-                    className={cn(
-                      "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
-                      active
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border/70 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                    )}
+                    aria-label="Clear search"
+                    onClick={() => setQuery("")}
+                    className="absolute top-1/2 right-2.5 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none"
                   >
-                    {option.label}
-                    <span
+                    <X aria-hidden className="size-3.5" />
+                  </button>
+                ) : null}
+              </div>
+
+              <div
+                role="group"
+                aria-label="Filter users by role"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {FILTERS.map((option) => {
+                  const active = filter === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setFilter(option.value)}
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold",
+                        "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
                         active
-                          ? "bg-primary-foreground/20 text-primary-foreground"
-                          : "bg-muted text-muted-foreground"
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border/70 bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
                       )}
                     >
-                      {counts[option.value]}
-                    </span>
-                  </button>
-                );
-              })}
+                      {option.label}
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold",
+                          active
+                            ? "bg-primary-foreground/20 text-primary-foreground"
+                            : "bg-muted text-muted-foreground"
+                        )}
+                      >
+                        {counts[option.value]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
+
+            {filtering ? (
+              <p className="text-xs text-muted-foreground">
+                Showing {visible.length} of {users.length}{" "}
+                {users.length === 1 ? "user" : "users"}
+              </p>
+            ) : null}
           </div>
 
           {visible.length === 0 ? (
@@ -276,14 +352,10 @@ export function AdminUsers() {
                 <EmptyMedia variant="icon">
                   <Users />
                 </EmptyMedia>
-                <EmptyTitle>
-                  No{" "}
-                  {filter === "all" ? "" : `${filter} `}
-                  users
-                </EmptyTitle>
+                <EmptyTitle>No matching users</EmptyTitle>
                 <EmptyDescription>
-                  {filter === "all"
-                    ? "No accounts match this view yet."
+                  {normalizedQuery
+                    ? `No accounts match "${query.trim()}"${filter !== "all" ? ` with the ${filter} role` : ""}. Try a different name, email or filter.`
                     : `None of the accounts are ${filter}s right now. Try another role filter.`}
                 </EmptyDescription>
               </EmptyHeader>
@@ -292,9 +364,12 @@ export function AdminUsers() {
                   type="button"
                   variant="outline"
                   className="h-9 rounded-full px-4"
-                  onClick={() => setFilter("all")}
+                  onClick={() => {
+                    setFilter("all");
+                    setQuery("");
+                  }}
                 >
-                  Show all users
+                  Clear filters
                 </Button>
               </EmptyContent>
             </Empty>
@@ -386,7 +461,7 @@ export function AdminUsers() {
                                   value={account.role}
                                   disabled={isSelf || updating}
                                   onChange={(event) =>
-                                    void handleRoleChange(
+                                    requestRoleChange(
                                       account,
                                       event.target.value as Role
                                     )
@@ -502,7 +577,7 @@ export function AdminUsers() {
                           value={account.role}
                           disabled={isSelf || updating}
                           onChange={(event) =>
-                            void handleRoleChange(
+                            requestRoleChange(
                               account,
                               event.target.value as Role
                             )
@@ -533,6 +608,49 @@ export function AdminUsers() {
           ) : null}
         </div>
       ) : null}
+
+      <AlertDialog
+        open={Boolean(pendingChange)}
+        onOpenChange={(open) => {
+          if (!open && !roleSaving) setPendingChange(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Change this user&apos;s role?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {pendingChange ? (
+                <>
+                  <span className="font-medium text-foreground">
+                    {nameOf(pendingChange.user)}
+                  </span>{" "}
+                  will be changed from{" "}
+                  <span className="font-medium text-foreground">
+                    {roleLabel(pendingChange.user.role)}
+                  </span>{" "}
+                  to{" "}
+                  <span className="font-medium text-foreground">
+                    {roleLabel(pendingChange.role)}
+                  </span>
+                  . Their access changes immediately.
+                </>
+              ) : null}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={roleSaving}>
+              Keep current role
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={roleSaving}
+              onClick={() => void confirmRoleChange()}
+            >
+              {roleSaving ? <Loader2 className="animate-spin" /> : null}
+              Change role
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

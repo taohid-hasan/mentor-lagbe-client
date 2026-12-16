@@ -7,15 +7,25 @@ import {
   BadgeCheck,
   Clock,
   DollarSign,
+  GraduationCap,
   RefreshCw,
   UserRound,
   Users,
 } from "lucide-react";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 import { AccountCard } from "@/components/dashboard/account-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Button } from "@/components/ui/button";
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
 import { getErrorMessage } from "@/lib/api";
@@ -57,6 +67,11 @@ const QUICK_ACTIONS: QuickAction[] = [
     icon: UserRound,
   },
 ];
+
+const CHART_CONFIG = {
+  pending: { label: "Pending", color: "var(--chart-2)" },
+  approved: { label: "Approved", color: "var(--chart-5)" },
+} satisfies ChartConfig;
 
 function formatUsd(amount: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -169,28 +184,24 @@ export function AdminOverview() {
             hint={
               stats.totalUsers === 0
                 ? "No accounts have been created yet"
-                : `${stats.totalTutors} ${stats.totalTutors === 1 ? "tutor" : "tutors"} on the platform`
+                : "Every student, tutor and admin account"
             }
             icon={Users}
           />
           <StatCard
-            label="Pending approvals"
-            value={stats.pendingTuitions}
+            label="Total tutors"
+            value={stats.totalTutors}
             hint={
-              stats.pendingTuitions === 0
-                ? "No tuitions waiting for review"
-                : "Tuitions waiting for your review"
+              stats.totalTutors === 0
+                ? "No tutors have signed up yet"
+                : "Tutors who can post tuitions"
             }
-            icon={Clock}
+            icon={GraduationCap}
           />
           <StatCard
-            label="Approved tuitions"
-            value={stats.approvedTuitions}
-            hint={
-              stats.approvedTuitions === 0
-                ? "Nothing live on the browse pages yet"
-                : "Live on the public browse pages"
-            }
+            label="Pending vs approved"
+            value={`${stats.pendingTuitions} / ${stats.approvedTuitions}`}
+            hint={`${stats.pendingTuitions} pending · ${stats.approvedTuitions} approved tuitions`}
             icon={BadgeCheck}
           />
           <StatCard
@@ -202,11 +213,90 @@ export function AdminOverview() {
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <section
-          aria-labelledby="admin-quick-actions-heading"
-          className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 shadow-sm lg:col-span-2"
-        >
+      <div className="grid min-w-0 gap-4 lg:grid-cols-3">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
+          {stats ? (
+            <section
+              aria-labelledby="tuition-chart-heading"
+              className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 shadow-sm"
+            >
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                  <h2
+                    id="tuition-chart-heading"
+                    className="font-heading text-base font-semibold text-foreground"
+                  >
+                    Tuition approvals
+                  </h2>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Pending vs approved tuition posts across the platform.
+                  </p>
+                </div>
+                <p className="shrink-0 text-xs text-muted-foreground">
+                  {stats.pendingTuitions + stats.approvedTuitions} total
+                </p>
+              </div>
+
+              <ChartContainer
+                config={CHART_CONFIG}
+                initialDimension={{ width: 600, height: 200 }}
+                className="mt-3 aspect-auto h-[200px] w-full"
+              >
+                <BarChart
+                  accessibilityLayer
+                  data={[
+                    {
+                      label: "Tuitions",
+                      pending: stats.pendingTuitions,
+                      approved: stats.approvedTuitions,
+                    },
+                  ]}
+                  layout="vertical"
+                  margin={{ left: 0, right: 8, top: 4, bottom: 4 }}
+                >
+                  <CartesianGrid horizontal={false} />
+                  <YAxis dataKey="label" type="category" hide />
+                  <XAxis
+                    type="number"
+                    allowDecimals={false}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent hideLabel />}
+                  />
+                  <ChartLegend content={<ChartLegendContent />} />
+                  <Bar
+                    dataKey="pending"
+                    fill="var(--color-pending)"
+                    radius={6}
+                    barSize={24}
+                  />
+                  <Bar
+                    dataKey="approved"
+                    fill="var(--color-approved)"
+                    radius={6}
+                    barSize={24}
+                  />
+                </BarChart>
+              </ChartContainer>
+
+              <p className="mt-1 flex items-start gap-1.5 text-xs text-muted-foreground">
+                <Clock
+                  aria-hidden
+                  className="mt-0.5 size-3.5 shrink-0 text-primary"
+                />
+                Pending posts are waiting for review; approved posts are live on
+                the public browse pages.
+              </p>
+            </section>
+          ) : null}
+
+          <section
+            aria-labelledby="admin-quick-actions-heading"
+            className="min-w-0 rounded-2xl border border-border/70 bg-card p-5 shadow-sm"
+          >
           <h2
             id="admin-quick-actions-heading"
             className="font-heading text-base font-semibold text-foreground"
@@ -277,7 +367,8 @@ export function AdminOverview() {
             Only admins can approve tuition posts or change account roles —
             changes take effect immediately.
           </p>
-        </section>
+          </section>
+        </div>
 
         <AccountCard user={user} />
       </div>
