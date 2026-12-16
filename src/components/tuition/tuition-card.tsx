@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Clock, MapPin, Star } from "lucide-react";
 
+import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { initialsOf } from "@/lib/format";
@@ -97,11 +98,14 @@ export function TuitionCard({ tuition, className }: TuitionCardProps) {
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/60 pt-3.5">
           <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span className="inline-flex size-5 items-center justify-center rounded-full bg-primary/10 text-[9px] font-semibold text-primary">
+            <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[9px] font-semibold text-primary">
                 {initialsOf(tutorName)}
               </span>
               <span className="truncate">{tutorName}</span>
+              {tuition.tutorPlan === "pro" ? (
+                <VerifiedBadge className="h-4 shrink-0 px-1.5 text-[9px]" />
+              ) : null}
               {tuition.averageRating ? (
                 <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-amber-600 dark:text-amber-500">
                   <Star aria-hidden className="size-3 fill-current" />

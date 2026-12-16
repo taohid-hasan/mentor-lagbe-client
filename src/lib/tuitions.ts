@@ -102,6 +102,10 @@ export function normalizeTuition(raw: unknown): Tuition {
     tutorEmail: toStringValue(doc.tutorEmail),
     tutorName: toStringValue(doc.tutorName),
     tutorImage: toStringValue(doc.tutorImage) ?? null,
+    tutorPlan:
+      doc.tutorPlan === "pro" || doc.tutorIsPro === true || doc.tutorIsPro === "true"
+        ? "pro"
+        : "free",
     reviews,
     averageRating,
     createdAt: toStringValue(doc.createdAt),

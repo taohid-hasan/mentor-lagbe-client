@@ -18,6 +18,7 @@ import {
 
 import { Container } from "@/components/shared/container";
 import { RefreshButton } from "@/components/shared/refresh-button";
+import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { TuitionApplyPanel } from "@/components/tuition/tuition-apply-panel";
 import {
   Empty,
@@ -378,10 +379,14 @@ async function TuitionDetails({ params }: PageProps) {
               <p className="truncate font-heading text-sm font-semibold text-foreground">
                 {tutorName}
               </p>
-              <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                <BadgeCheck aria-hidden className="size-3.5 text-primary" />
-                Verified tutor
-              </p>
+              {tuitionDoc.tutorPlan === "pro" ? (
+                <VerifiedBadge
+                  label="Verified Pro tutor"
+                  className="mt-1 h-auto px-2 py-0.5 text-[10px] tracking-normal normal-case"
+                />
+              ) : (
+                <p className="text-xs text-muted-foreground">Tutor on MentorLagbe</p>
+              )}
             </div>
           </div>
 

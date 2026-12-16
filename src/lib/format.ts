@@ -24,3 +24,18 @@ export function formatDate(value?: string | null): string | undefined {
     year: "numeric",
   }).format(date);
 }
+
+/**
+ * USD money formatter shared by pricing receipts, admin revenue and
+ * transaction screens. Whole-dollar amounts drop the `.00` cents.
+ */
+export function formatUsd(amount: number, currency = "usd"): string {
+  const safeAmount = Number.isFinite(amount) ? amount : 0;
+
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: (currency || "usd").toUpperCase(),
+    minimumFractionDigits: safeAmount % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(safeAmount);
+}

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { UserRound } from "lucide-react";
 
+import { PlanBadge } from "@/components/shared/plan-badge";
 import { RoleBadge } from "@/components/shared/role-badge";
+import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { initialsOf } from "@/lib/format";
 import type { User } from "@/types";
@@ -43,14 +44,12 @@ export function AccountCard({ user }: { user: User | null | undefined }) {
         </div>
       </div>
 
-      <div className="mt-3 flex items-center gap-1.5">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <RoleBadge role={user?.role} />
-        <Badge
-          variant="outline"
-          className="h-5 rounded-full px-2 text-[10px] font-semibold tracking-wide uppercase"
-        >
-          {user?.plan ?? "free"}
-        </Badge>
+        <PlanBadge plan={user?.plan} />
+        {user?.role === "tutor" && user?.plan === "pro" ? (
+          <VerifiedBadge />
+        ) : null}
       </div>
 
       <Button

@@ -178,12 +178,5 @@ export async function getAdminTransactions(): Promise<AdminTransaction[]> {
     .filter((item): item is AdminTransaction => Boolean(item));
 }
 
-/** USD money formatter used by admin revenue/transaction screens. */
-export function formatUsd(amount: number, currency = "usd"): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: (currency || "usd").toUpperCase(),
-    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
+/** Re-exported for existing admin imports; canonical helper lives in `format.ts`. */
+export { formatUsd } from "@/lib/format";

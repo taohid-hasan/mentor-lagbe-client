@@ -92,6 +92,8 @@ export type Tuition = {
   tutorEmail?: string;
   tutorName?: string;
   tutorImage?: string | null;
+  /** Tutor's current plan; `"pro"` tutors show the verified badge on listings. */
+  tutorPlan?: Plan;
   reviews?: Review[];
   averageRating?: number;
   createdAt?: string;
@@ -154,20 +156,34 @@ export type Application = {
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
 
+/** Payment document stored by `POST /payments/verify` / webhook. */
 export type Payment = {
-  _id: string;
-  email: string;
+  id?: string;
+  _id?: string;
+  userEmail: string;
   userName?: string;
-  plan: Plan;
+  userRole?: Role;
+  planName?: string;
   amount: number;
   currency?: string;
-  status: PaymentStatus;
-  sessionId?: string;
+  transactionId?: string;
+  stripeSessionId?: string;
+  paymentStatus: PaymentStatus;
+  paidAt?: string;
   createdAt?: string;
+  updatedAt?: string;
 };
 
 /** Response from `POST /payments/checkout`. */
 export type CheckoutResponse = {
   url: string;
   sessionId?: string;
+};
+
+/** Response from `POST /payments/verify`. */
+export type VerifyPaymentResponse = {
+  message: string;
+  plan: Plan;
+  alreadyProcessed: boolean;
+  payment: Payment | null;
 };

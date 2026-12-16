@@ -152,6 +152,7 @@ export function HomeHero() {
             <Button
               variant="outline"
               size="lg"
+              nativeButton={false}
               className="h-11 rounded-full px-5 text-sm"
               render={<Link href="/tuitions" />}
             >
@@ -161,6 +162,7 @@ export function HomeHero() {
             <Button
               variant="ghost"
               size="lg"
+              nativeButton={false}
               className="h-11 rounded-full px-5 text-sm"
               render={<Link href="/sign-up" />}
             >

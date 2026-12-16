@@ -13,13 +13,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PlanBadge } from "@/components/shared/plan-badge";
 import { RoleBadge } from "@/components/shared/role-badge";
+import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { initialsOf } from "@/lib/format";
 import type { User } from "@/types";
 
 export function UserMenu({ user }: { user: User }) {
   const { signOut, isSigningOut } = useSignOut();
+  const isPro = user.plan === "pro";
+  const isVerifiedProTutor = user.role === "tutor" && isPro;
 
   return (
     <DropdownMenu>
@@ -39,9 +43,15 @@ export function UserMenu({ user }: { user: User }) {
         </Avatar>
 
         <span className="hidden min-w-0 flex-col items-start text-left leading-tight sm:flex">
-          <span className="w-full truncate text-sm font-medium">{user.name}</span>
+          <span className="flex w-full items-center gap-1.5">
+            <span className="truncate text-sm font-medium">{user.name}</span>
+            {isPro ? (
+              <PlanBadge plan="pro" className="h-4 shrink-0 px-1.5 text-[9px]" />
+            ) : null}
+          </span>
           <span className="w-full truncate text-[11px] text-muted-foreground capitalize">
             {user.role}
+            {isVerifiedProTutor ? " · Verified" : ""}
           </span>
         </span>
 
@@ -64,7 +74,11 @@ export function UserMenu({ user }: { user: User }) {
             <span className="block truncate text-xs font-normal text-muted-foreground">
               {user.email}
             </span>
-            <RoleBadge role={user.role} className="mt-1.5" />
+            <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <RoleBadge role={user.role} />
+              <PlanBadge plan={user.plan} />
+              {isVerifiedProTutor ? <VerifiedBadge /> : null}
+            </span>
           </span>
         </DropdownMenuLabel>
 

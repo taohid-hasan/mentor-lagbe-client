@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { Loader2, LogOut } from "lucide-react";
 
 import { Logo } from "@/components/shared/logo";
+import { PlanBadge } from "@/components/shared/plan-badge";
 import { RoleBadge } from "@/components/shared/role-badge";
+import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Sidebar,
@@ -133,14 +134,12 @@ export function DashboardSidebar({ user, role }: DashboardSidebarProps) {
               <p className="truncate text-[11px] text-muted-foreground">
                 {user?.email}
               </p>
-              <div className="mt-1.5 flex items-center gap-1.5">
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 <RoleBadge role={user?.role} />
-                <Badge
-                  variant="outline"
-                  className="h-5 rounded-full px-2 text-[10px] font-semibold tracking-wide uppercase"
-                >
-                  {user?.plan ?? "free"}
-                </Badge>
+                <PlanBadge plan={user?.plan} />
+                {user?.role === "tutor" && user?.plan === "pro" ? (
+                  <VerifiedBadge />
+                ) : null}
               </div>
             </div>
           </div>

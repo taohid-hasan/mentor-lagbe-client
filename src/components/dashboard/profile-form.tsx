@@ -9,8 +9,9 @@ import { toast } from "sonner";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { DashboardPageSkeleton } from "@/components/dashboard/dashboard-skeleton";
 import { ImageUploader } from "@/components/shared/image-uploader";
+import { PlanBadge } from "@/components/shared/plan-badge";
 import { RoleBadge } from "@/components/shared/role-badge";
-import { Badge } from "@/components/ui/badge";
+import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -162,12 +163,10 @@ export function ProfileForm() {
           <div className="mt-5 border-t border-border/60 pt-4">
             <div className="flex flex-wrap items-center gap-1.5">
               <RoleBadge role={user.role} />
-              <Badge
-                variant="outline"
-                className="h-5 rounded-full px-2 text-[10px] font-semibold tracking-wide uppercase"
-              >
-                {user.plan} plan
-              </Badge>
+              <PlanBadge plan={user.plan} />
+              {user.role === "tutor" && user.plan === "pro" ? (
+                <VerifiedBadge />
+              ) : null}
             </div>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               Your photo appears in the navbar, the dashboard sidebar and on your

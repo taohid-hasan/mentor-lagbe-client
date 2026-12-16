@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { LayoutDashboard, Loader2, LogOut, Menu, UserRound } from "lucide-react";
 
 import { Logo } from "@/components/shared/logo";
+import { PlanBadge } from "@/components/shared/plan-badge";
 import { RoleBadge } from "@/components/shared/role-badge";
+import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -126,7 +128,14 @@ export function MobileNav({ user, isPending }: MobileNavProps) {
                   <p className="truncate text-sm font-semibold">{user.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                 </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
                 <RoleBadge role={user.role} />
+                <PlanBadge plan={user.plan} />
+                {user.role === "tutor" && user.plan === "pro" ? (
+                  <VerifiedBadge />
+                ) : null}
               </div>
 
               <Button
