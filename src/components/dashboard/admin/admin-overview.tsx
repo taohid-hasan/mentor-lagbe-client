@@ -51,14 +51,12 @@ const QUICK_ACTIONS: QuickAction[] = [
     description: "Approve or reject tuition posts submitted by tutors.",
     href: "/dashboard/admin/tuitions",
     icon: BadgeCheck,
-    soon: true,
   },
   {
     label: "Transactions",
     description: "See every Pro subscription payment processed by Stripe.",
-    href: "/dashboard/admin/payments",
+    href: "/dashboard/admin/transactions",
     icon: DollarSign,
-    soon: true,
   },
   {
     label: "Edit profile",
