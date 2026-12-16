@@ -114,7 +114,7 @@ export function TuitionCard({ tuition, className }: TuitionCardProps) {
                 <VerifiedBadge className="h-4 shrink-0 px-1.5 text-[9px]" />
               ) : null}
               {tuition.averageRating ? (
-                <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-amber-600 dark:text-amber-500">
+                <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-amber-700 dark:text-amber-400">
                   <Star aria-hidden className="size-3 fill-current" />
                   {tuition.averageRating.toFixed(1)}
                 </span>

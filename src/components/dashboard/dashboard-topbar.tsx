@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 
 import { UserMenu } from "@/components/layout/user-menu";
-import { ThemeToggleSlot } from "@/components/shared/theme-toggle-slot";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -40,7 +40,7 @@ export function DashboardTopbar({ user, role }: DashboardTopbarProps) {
       </div>
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <ThemeToggleSlot className="hidden sm:block" />
+        <ThemeToggle />
 
         <Button
           variant="outline"

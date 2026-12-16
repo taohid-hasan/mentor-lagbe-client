@@ -54,7 +54,10 @@ function Stars({ rating, className }: { rating: number; className?: string }) {
 
   return (
     <span
-      className={cn("inline-flex items-center gap-0.5 text-amber-500", className)}
+      className={cn(
+        "inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400",
+        className
+      )}
       aria-label={`${rating.toFixed(1)} out of 5 stars`}
     >
       {Array.from({ length: 5 }).map((_, index) => (

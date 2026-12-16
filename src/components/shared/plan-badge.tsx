@@ -20,7 +20,7 @@ export function PlanBadge({ plan, className }: PlanBadgeProps) {
       className={cn(
         "h-5 gap-1 rounded-full px-2 text-[10px] font-semibold tracking-wide uppercase",
         isPro
-          ? "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:border-amber-400/30 dark:text-amber-400"
+          ? "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:border-amber-400/30 dark:text-amber-400"
           : "text-muted-foreground",
         className
       )}

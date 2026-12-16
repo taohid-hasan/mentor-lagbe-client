@@ -26,14 +26,19 @@ function ThemedToaster() {
   );
 }
 
-/** App-wide client providers: theme (light/dark) + sonner toasts. */
+/**
+ * App-wide client providers: theme (light/dark) + sonner toasts.
+ * next-themes injects a blocking script before paint so the saved `dark`
+ * class is applied without a flash; the toggle handles its own brief
+ * color-transition class for smooth switching.
+ */
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
       defaultTheme="system"
       enableSystem
-      disableTransitionOnChange
+      enableColorScheme
     >
       {children}
       <ThemedToaster />

@@ -95,7 +95,7 @@ export function PlatformStats() {
           title={<span id="stats-heading">Trusted across Bangladesh</span>}
           description="Real numbers from students, tutors and parents using MentorLagbe every month."
           titleClassName="text-primary-foreground"
-          descriptionClassName="text-primary-foreground/70"
+          descriptionClassName="text-primary-foreground"
         />
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -104,11 +104,11 @@ export function PlatformStats() {
               key={label}
               className="flex h-full flex-col items-center gap-2 rounded-2xl bg-primary-foreground/10 p-5 text-center ring-1 ring-primary-foreground/15 backdrop-blur-sm"
             >
-              <Icon aria-hidden className="size-5 text-primary-foreground/80" />
+              <Icon aria-hidden className="size-5 text-primary-foreground/90" />
               <p className="font-heading text-2xl font-bold sm:text-3xl">
                 <Counter value={value} decimals={decimals} suffix={suffix} />
               </p>
-              <p className="text-[11px] font-medium tracking-wide text-primary-foreground/75 uppercase">
+              <p className="text-[11px] font-medium tracking-wide text-primary-foreground uppercase">
                 {label}
               </p>
             </div>

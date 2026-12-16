@@ -54,7 +54,7 @@ const SUBJECTS: Subject[] = [
     name: "English",
     blurb: "School, HSC & spoken",
     icon: BookOpen,
-    tint: "bg-amber-500/10 text-amber-600 dark:text-amber-500",
+    tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   },
   {
     name: "IELTS",

@@ -8,7 +8,7 @@ import { Logo } from "@/components/shared/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { isNavLinkActive, NAV_LINKS } from "@/components/layout/nav-links";
 import { UserMenu } from "@/components/layout/user-menu";
-import { ThemeToggleSlot } from "@/components/shared/theme-toggle-slot";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
@@ -48,7 +48,7 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-2">
-          <ThemeToggleSlot className="hidden lg:block" />
+          <ThemeToggle />
 
           <div className="hidden items-center gap-2 lg:flex">
             {isPending ? (

@@ -186,7 +186,7 @@ export function AdminTuitions() {
         <Button
           type="button"
           size="sm"
-          className="h-8 gap-1.5 rounded-full bg-emerald-600 px-3 text-xs text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+          className="h-8 gap-1.5 rounded-full bg-emerald-700 px-3 text-xs text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
           disabled={updating || tuition.approvalStatus === "approved"}
           onClick={() => void decide(tuition, "approved")}
         >
@@ -513,7 +513,7 @@ export function AdminTuitions() {
                         className={cn(
                           "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold",
                           active
-                            ? "bg-primary-foreground/20 text-primary-foreground"
+                            ? "bg-black/20 text-primary-foreground"
                             : "bg-muted text-muted-foreground"
                         )}
                       >
@@ -680,7 +680,7 @@ export function AdminTuitions() {
                 </Button>
                 <Button
                   type="button"
-                  className="h-10 gap-1.5 rounded-full bg-emerald-600 px-4 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                  className="h-10 gap-1.5 rounded-full bg-emerald-700 px-4 text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
                   disabled={previewSaving || preview.approvalStatus === "approved"}
                   onClick={() => void decide(preview, "approved")}
                 >

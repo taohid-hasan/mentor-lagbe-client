@@ -286,7 +286,7 @@ export function TutorApplicants() {
                       className={cn(
                         "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold",
                         active
-                          ? "bg-primary-foreground/20 text-primary-foreground"
+                          ? "bg-black/20 text-primary-foreground"
                           : "bg-muted text-muted-foreground"
                       )}
                     >
@@ -455,7 +455,7 @@ export function TutorApplicants() {
                               <div className="flex items-center justify-end gap-1.5">
                                 <Button
                                   type="button"
-                                  className="h-8 gap-1 rounded-full bg-emerald-600 px-3 text-xs text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                                  className="h-8 gap-1 rounded-full bg-emerald-700 px-3 text-xs text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
                                   onClick={() =>
                                     void handleDecision(application, "accepted")
                                   }
@@ -612,7 +612,7 @@ export function TutorApplicants() {
                         <div className="grid grid-cols-2 gap-2 border-t border-border/60 pt-3">
                           <Button
                             type="button"
-                            className="h-9 gap-1.5 rounded-full bg-emerald-600 px-3 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                            className="h-9 gap-1.5 rounded-full bg-emerald-700 px-3 text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
                             onClick={() =>
                               void handleDecision(application, "accepted")
                             }

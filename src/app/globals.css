@@ -154,6 +154,20 @@
   }
 }
 
+/* Smooth light <-> dark switch: ThemeToggle adds this class for ~320ms. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: background-color, border-color, color, fill, stroke,
+      box-shadow, outline-color, text-decoration-color !important;
+    transition-duration: 250ms !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+}
+
 /* Shared dropdown/toast surface polish used across landing + dashboard. */
 @utility surface-soft {
   @apply rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10;

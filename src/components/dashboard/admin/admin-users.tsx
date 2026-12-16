@@ -326,7 +326,7 @@ export function AdminUsers() {
                         className={cn(
                           "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold",
                           active
-                            ? "bg-primary-foreground/20 text-primary-foreground"
+                            ? "bg-black/20 text-primary-foreground"
                             : "bg-muted text-muted-foreground"
                         )}
                       >

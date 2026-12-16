@@ -5,7 +5,8 @@ import type { Role } from "@/types";
 const roleStyles: Record<Role, string> = {
   student: "bg-primary/10 text-primary dark:bg-primary/15",
   tutor: "bg-accent text-accent-foreground",
-  admin: "bg-destructive/10 text-destructive dark:bg-destructive/20",
+  admin:
+    "bg-destructive/10 text-rose-700 dark:bg-destructive/20 dark:text-rose-300",
 };
 
 const roleLabels: Record<Role, string> = {

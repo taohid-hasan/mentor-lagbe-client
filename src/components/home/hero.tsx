@@ -212,7 +212,7 @@ export function HomeHero() {
             {...float(0.4)}
             className="absolute top-4 -left-2 rounded-2xl border border-border/70 bg-card/95 p-3.5 shadow-lg backdrop-blur-sm sm:-left-5"
           >
-            <div className="flex items-center gap-1 text-amber-500">
+            <div className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
               {Array.from({ length: 5 }).map((_, index) => (
                 <Star key={index} className="size-3.5 fill-current" />
               ))}
