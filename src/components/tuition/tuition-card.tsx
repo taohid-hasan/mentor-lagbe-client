@@ -45,7 +45,7 @@ export function TuitionCard({ tuition, className }: TuitionCardProps) {
         {tuition.banner ? (
           <Image
             src={tuition.banner}
-            alt=""
+            alt={`Banner for ${tuition.title}`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

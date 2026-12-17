@@ -277,8 +277,8 @@ export function MyTuitions() {
           </p>
 
           {/* Desktop table */}
-          <div className="hidden min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm md:block">
-            <Table>
+          <div className="hidden min-w-0 overflow-x-auto rounded-2xl border border-border/70 bg-card shadow-sm lg:block">
+            <Table className="min-w-[860px]">
               <TableHeader>
                 <TableRow>
                   <TableHead className="px-4">Tuition</TableHead>
@@ -412,7 +412,7 @@ export function MyTuitions() {
           </div>
 
           {/* Mobile cards */}
-          <ul className="grid min-w-0 gap-3 md:hidden">
+          <ul className="grid min-w-0 gap-3 lg:hidden">
             {tuitions.map((tuition) => {
               const toggling = togglingIds.includes(tuition.id);
               return (

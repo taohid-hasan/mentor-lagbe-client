@@ -8,7 +8,10 @@ import { DashboardPageSkeleton } from "@/components/dashboard/dashboard-skeleton
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Student dashboard",
+  title: {
+    default: "Student dashboard",
+    template: "%s | MentorLagbe",
+  },
   description: "Track tuition applications and saved tuitions.",
 };
 

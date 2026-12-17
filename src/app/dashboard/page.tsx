@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
+
 import { DashboardRedirect } from "@/components/dashboard/dashboard-redirect";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description: "Your MentorLagbe dashboard.",
+};
 
 /**
  * The redirect itself runs once the session is known in the browser, so this

@@ -30,8 +30,8 @@ export function DashboardTopbar({ user, role }: DashboardTopbarProps) {
       <SidebarTrigger className="-ml-1" />
       <Separator orientation="vertical" className="mx-1 h-5!" />
 
-      <div className="min-w-0">
-        <p className="text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
           {role ? `${ROLE_LABELS[role]} dashboard` : "Dashboard"}
         </p>
         <p className="truncate text-sm font-semibold text-foreground">
@@ -39,13 +39,13 @@ export function DashboardTopbar({ user, role }: DashboardTopbarProps) {
         </p>
       </div>
 
-      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
         <ThemeToggle />
 
         <Button
           variant="outline"
           nativeButton={false}
-          className="hidden h-9 gap-1.5 rounded-full px-3 sm:inline-flex"
+          className="hidden h-9 gap-1.5 rounded-full px-3 lg:inline-flex"
           render={<Link href="/" />}
         >
           <ExternalLink />

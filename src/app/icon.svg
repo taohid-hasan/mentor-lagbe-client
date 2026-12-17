@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>MentorLagbe</title>
+  <rect width="64" height="64" rx="14" fill="#6a3de0"/>
+  <path d="M32 15 7 27.5 32 40l25-12.5L32 15Z" fill="#ffffff"/>
+  <path d="M18 34.5V44c0 4.2 6.3 7.5 14 7.5S46 48.2 46 44v-9.5L32 41.5 18 34.5Z" fill="#ffffff" fill-opacity="0.92"/>
+  <path d="M53.5 29.5v12" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="53.5" cy="43.5" r="3" fill="#fbbf24"/>
+</svg>

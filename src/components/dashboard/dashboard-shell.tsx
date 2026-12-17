@@ -19,7 +19,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <DashboardSidebar user={user} role={role} />
 
-      <SidebarInset className="min-h-svh">
+      <SidebarInset className="min-h-svh min-w-0">
         <DashboardTopbar user={user} role={role} />
 
         <Container size="lg" className="flex flex-1 flex-col py-6 sm:py-8">

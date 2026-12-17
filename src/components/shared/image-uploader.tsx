@@ -199,7 +199,7 @@ export function ImageUploader({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={value}
-              alt=""
+              alt={`${label} preview`}
               className="size-full object-cover"
               loading="lazy"
             />

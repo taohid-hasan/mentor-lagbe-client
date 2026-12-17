@@ -156,7 +156,7 @@ async function TuitionDetails({ params }: PageProps) {
           {tuitionDoc.banner ? (
             <Image
               src={tuitionDoc.banner}
-              alt=""
+              alt={`Banner for ${tuitionDoc.title}`}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 780px"
@@ -314,7 +314,7 @@ async function TuitionDetails({ params }: PageProps) {
               {tuitionDoc.tutorImage ? (
                 <Image
                   src={tuitionDoc.tutorImage}
-                  alt=""
+                  alt={`${tutorName} profile photo`}
                   fill
                   sizes="40px"
                   className="object-cover"

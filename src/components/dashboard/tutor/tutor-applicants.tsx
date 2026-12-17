@@ -329,8 +329,8 @@ export function TutorApplicants() {
           {visible.length > 0 ? (
             <>
               {/* Desktop table */}
-              <div className="hidden min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm lg:block">
-                <Table>
+              <div className="hidden min-w-0 overflow-x-auto rounded-2xl border border-border/70 bg-card shadow-sm lg:block">
+                <Table className="min-w-[900px]">
                   <TableHeader>
                     <TableRow>
                       <TableHead className="px-4">Student</TableHead>
