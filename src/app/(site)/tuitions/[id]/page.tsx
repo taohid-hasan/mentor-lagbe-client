@@ -20,6 +20,7 @@ import { Container } from "@/components/shared/container";
 import { RefreshButton } from "@/components/shared/refresh-button";
 import { VerifiedBadge } from "@/components/shared/verified-badge";
 import { TuitionApplyPanel } from "@/components/tuition/tuition-apply-panel";
+import { TuitionReviews } from "@/components/tuition/tuition-reviews";
 import {
   Empty,
   EmptyContent,
@@ -33,7 +34,7 @@ import { getErrorMessage } from "@/lib/api";
 import { formatDate, initialsOf } from "@/lib/format";
 import { formatMode, formatTaka, getTuitionById } from "@/lib/tuitions";
 import { cn } from "@/lib/utils";
-import type { Review, Tuition } from "@/types";
+import type { Tuition } from "@/types";
 
 /*
  * `notFound()` runs after the PPR shell has streamed, so missing tuitions answer
@@ -82,68 +83,6 @@ function Fact({ label, value, icon: Icon }: { label: string; value: string; icon
         <dd className="mt-0.5 truncate text-sm font-medium text-foreground">{value}</dd>
       </div>
     </div>
-  );
-}
-
-function ReviewsSection({ reviews }: { reviews: Review[] }) {
-  return (
-    <section aria-labelledby="reviews-heading" className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2
-          id="reviews-heading"
-          className="font-heading text-xl font-semibold text-foreground"
-        >
-          Reviews{" "}
-          <span className="text-sm font-normal text-muted-foreground">
-            ({reviews.length})
-          </span>
-        </h2>
-      </div>
-
-      {reviews.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
-          No reviews yet. Accepted students can rate the tuition after classes
-          start.
-        </p>
-      ) : (
-        <ul className="space-y-3">
-          {reviews.map((review, index) => (
-            <li
-              key={review.id ?? `${review.studentEmail}-${index}`}
-              className="rounded-xl border border-border/70 bg-card p-4 shadow-sm"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary"
-                >
-                  {initialsOf(review.studentName || review.studentEmail)}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-foreground">
-                    {review.studentName || "Verified student"}
-                  </p>
-                  <div className="mt-0.5 flex items-center gap-2">
-                    <Stars rating={review.rating} />
-                    {formatDate(review.createdAt) ? (
-                      <span className="text-[11px] text-muted-foreground">
-                        {formatDate(review.createdAt)}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-
-              {review.feedback ? (
-                <p className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">
-                  {review.feedback}
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
   );
 }
 
@@ -312,7 +251,13 @@ async function TuitionDetails({ params }: PageProps) {
           </p>
         </section>
 
-        <ReviewsSection reviews={reviews} />
+        <TuitionReviews
+          key={tuitionDoc.id}
+          tuitionId={tuitionDoc.id}
+          initialReviews={reviews}
+          initialAverageRating={rating}
+          initialReviewCount={tuitionDoc.reviewCount ?? reviews.length}
+        />
       </div>
 
       <aside className="flex h-fit flex-col gap-4 lg:sticky lg:top-24">

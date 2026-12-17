@@ -69,6 +69,13 @@ export type Review = {
   rating: number;
   feedback?: string;
   createdAt?: string;
+  updatedAt?: string;
+};
+
+/** Payload accepted by `POST /student/tuitions/:id/reviews`. */
+export type ReviewInput = {
+  rating: number;
+  feedback: string;
 };
 
 export type Tuition = {
@@ -96,6 +103,7 @@ export type Tuition = {
   tutorPlan?: Plan;
   reviews?: Review[];
   averageRating?: number;
+  reviewCount?: number;
   createdAt?: string;
   updatedAt?: string;
 };

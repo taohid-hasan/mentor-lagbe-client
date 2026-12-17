@@ -62,6 +62,7 @@ function normalizeReviews(value: unknown): Review[] {
       rating,
       feedback: toStringValue(review.feedback),
       createdAt: toStringValue(review.createdAt),
+      updatedAt: toStringValue(review.updatedAt),
     });
   }
 
@@ -77,6 +78,7 @@ export function normalizeTuition(raw: unknown): Tuition {
     (reviews.length
       ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
       : undefined);
+  const reviewCount = toNumber(doc.reviewCount) ?? reviews.length;
 
   const mode = (toStringValue(doc.mode) ?? "offline").toLowerCase();
   const approvalStatus = (toStringValue(doc.approvalStatus) ??
@@ -108,6 +110,7 @@ export function normalizeTuition(raw: unknown): Tuition {
         : "free",
     reviews,
     averageRating,
+    reviewCount,
     createdAt: toStringValue(doc.createdAt),
     updatedAt: toStringValue(doc.updatedAt),
   };

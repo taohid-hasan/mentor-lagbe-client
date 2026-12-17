@@ -25,6 +25,8 @@ export function TuitionCard({ tuition, className }: TuitionCardProps) {
   const price = formatTaka(tuition.budget);
   const tutorName = tuition.tutorName?.trim() || "MentorLagbe tutor";
   const needs = tuition.studentsNeeded ?? 1;
+  const reviewCount = tuition.reviewCount ?? tuition.reviews?.length ?? 0;
+  const rating = tuition.averageRating ?? 0;
   const schedule = [
     tuition.daysPerWeek ? `${tuition.daysPerWeek} days/week` : null,
     tuition.duration,
@@ -113,10 +115,23 @@ export function TuitionCard({ tuition, className }: TuitionCardProps) {
               {tuition.tutorPlan === "pro" ? (
                 <VerifiedBadge className="h-4 shrink-0 px-1.5 text-[9px]" />
               ) : null}
-              {tuition.averageRating ? (
-                <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-amber-700 dark:text-amber-400">
+              {rating > 0 ? (
+                <span
+                  className="inline-flex shrink-0 items-center gap-0.5 font-medium text-amber-700 dark:text-amber-400"
+                  aria-label={`Rated ${rating.toFixed(1)} out of 5 stars${
+                    reviewCount > 0
+                      ? ` from ${reviewCount} ${reviewCount === 1 ? "review" : "reviews"}`
+                      : ""
+                  }`}
+                  title={`${rating.toFixed(1)} average rating${
+                    reviewCount > 0 ? ` · ${reviewCount} reviews` : ""
+                  }`}
+                >
                   <Star aria-hidden className="size-3 fill-current" />
-                  {tuition.averageRating.toFixed(1)}
+                  {rating.toFixed(1)}
+                  {reviewCount > 0 ? (
+                    <span className="font-normal">({reviewCount})</span>
+                  ) : null}
                 </span>
               ) : null}
             </p>
