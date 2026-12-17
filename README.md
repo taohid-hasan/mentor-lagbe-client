@@ -2,14 +2,9 @@
 
 Frontend web app for **MentorLagbe**, a tuition finder and tutor–student matching platform built with Next.js (App Router), TypeScript, Tailwind CSS v4, shadcn/ui, BetterAuth and Stripe-powered Pro plans.
 
-- **Live URL:** `https://your-client-domain.vercel.app` (replace with the deployed URL)
-- **Backend API:** separate `mentor-lagbe-server` repository (Express 5 + MongoDB)
+- **Live URL:** https://mentor-lagbe-client-self.vercel.app
+- **Backend API:** https://mentor-lagbe-server-amber.vercel.app
 
-## Admin Credentials (Seeded Demo)
-
-- **Email:** `admin@mentorlagbe.com`
-- **Password:** `<SEED_DEMO_PASSWORD>` (defaults to `Mentor@2026` when the backend is seeded locally with `npm run seed`; override via `SEED_DEMO_PASSWORD` on the server for non-local use)
-- The sign-in page also has a **Demo accounts** quick-fill for admin, tutor and student users created by the server seed script (`admin@mentorlagbe.com`, `nafis.tutor@mentorlagbe.com`, `ayan.student@mentorlagbe.com`).
 
 ## Core Features
 
